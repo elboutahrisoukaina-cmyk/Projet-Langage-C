@@ -1,0 +1,30 @@
+#include "app.h"
+
+HINSTANCE g_instance;
+HMODULE g_richedit;
+HWND g_main, g_editor, g_output, g_status, g_gutter;
+HWND g_editorLabel, g_outputLabel, g_aiLabel, g_aiQuestion, g_aiAnswer;
+HWND g_languageCombo;
+WNDPROC g_oldGutterProc;
+HWND b_new, b_open, b_save, b_compile, b_run, b_theme, b_clear;
+HWND b_ai, b_aiApply, b_aiLogin;
+char g_filename[MAX_PATH_LEN] = "";
+char g_exe[MAX_PATH_LEN] = "";
+char g_buildDir[MAX_PATH_LEN] = "";
+char g_javaMainClass[MAX_PATH_LEN] = "";
+Language g_language = LANG_C;
+Language g_compiledLanguage = LANG_C;
+int g_theme = 0;
+HFONT g_font, g_uiFont, g_statusFont;
+HBRUSH g_editorBrush, g_outputBrush, g_windowBrush;
+COLORREF g_textColor, g_outputTextColor;
+COLORREF g_editorBg, g_outputBg, g_windowBg;
+COLORREF g_buttonBg, g_buttonText, g_gutterBg, g_gutterText;
+int g_captureCompiler = 0;
+char g_compilerLog[65536];
+size_t g_compilerLogLength = 0;
+int g_compiledSuccessfully = 0;
+int g_copilotConsent = 0;
+int g_copilotRunning = 0;
+int g_copilotProposalStale = 0;
+DWORD g_editorRevision = 0;
